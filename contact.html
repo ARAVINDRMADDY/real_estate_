@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Contact Us | Groww Estate</title>
+    <link rel="icon" type="image/jpeg" href="images/growwpark_logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary-color: #0a2540;
+            --secondary-color: #00a896;
+            --accent-color: #ff6b35;
+            --light-color: #f8f9fa;
+            --dark-color: #1a1a2e;
+            --gray-color: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark-color);
+            background-color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            width: 100%;
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            width: 100%;
+        }
+
+        /* Header & Navigation - Improved Mobile */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        header.scrolled {
+            padding: 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            z-index: 1002;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .logo:hover i {
+            transform: rotate(-5deg) scale(1.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+            white-space: nowrap;
+        }
+
+        .nav-links a:not(.contact-btn):after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            left: 0;
+            bottom: 0;
+            transition: width 0.4s ease;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+.nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 35px;
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:not(.contact-btn):after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            left: 0;
+            bottom: 0;
+            transition: width 0.4s ease;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        
+        .contact-btn {
+            background: linear-gradient(135deg, var(--accent-color), #ff8c5a);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: var(--transition);
+            margin-left: 15px;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.2);
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .contact-btn:hover {
+            background: linear-gradient(135deg, #ff8c5a, var(--accent-color));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            z-index: 1001;
+            padding: 8px;
+            transition: var(--transition);
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Page Header - Fixed Mobile Spacing */
+        .page-header {
+            background: linear-gradient(rgba(10, 37, 64, 0.85), rgba(10, 37, 64, 0.9)), 
+                        url('https://images.unsplash.com/photo-1560185127-6ed189bf02f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 140px 15px 80px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            margin-top: 0;
+        }
+
+        .page-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 168, 150, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            font-weight: 800;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+            padding: 0 10px;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            opacity: 0.9;
+            font-weight: 300;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        /* Contact Section - Fixed Mobile Layout */
+        .contact-section {
+            padding: 80px 0;
+            background-color: white;
+            position: relative;
+            width: 100%;
+        }
+
+        .contact-section:before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 168, 150, 0.05) 0%, transparent 70%);
+            bottom: -100px;
+            left: -50px;
+        }
+
+        .contact-section:after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.05) 0%, transparent 70%);
+            top: -50px;
+            right: -30px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        /* Contact Info - Fixed Mobile Layout */
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a3a5f 100%);
+            border-radius: 15px;
+            padding: 40px 25px;
+            color: white;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            width: 100%;
+        }
+
+        .contact-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 800;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .contact-info h2:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            left: 0;
+            bottom: 0;
+            border-radius: 2px;
+        }
+
+        .contact-info p {
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            color: var(--secondary-color);
+        }
+
+        .contact-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .contact-text p {
+            margin-bottom: 0;
+            opacity: 0.8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .social-contact {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .social-contact a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .social-contact a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Contact Form - Fixed Mobile Layout */
+        .contact-form-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid #f0f0f0;
+            width: 100%;
+        }
+
+        .contact-form-container h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-weight: 800;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .contact-form-container h2:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            left: 0;
+            bottom: 0;
+            border-radius: 2px;
+        }
+
+        .contact-form-container p {
+            color: var(--gray-color);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 5px;
+            width: 100%;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f8f9fa;
+            font-family: inherit;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 168, 150, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+            width: 100%;
+        }
+
+        select.form-control {
+            width: 100%;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent-color), #ff8c5a);
+            color: white;
+            border: none;
+            padding: 16px 25px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            margin-top: 10px;
+        }
+
+        .submit-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary-color), #00c9b1);
+            transition: width 0.5s ease;
+            z-index: -1;
+        }
+
+        .submit-btn:hover:before {
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Map Section - Fixed Mobile Layout */
+        .map-section {
+            padding: 0 0 80px;
+            width: 100%;
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+            position: relative;
+            width: 100%;
+        }
+
+        .map-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 280px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            width: calc(100% - 40px);
+        }
+
+        .map-overlay h3 {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .map-overlay p {
+            color: var(--gray-color);
+            line-height: 1.6;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .map-overlay i {
+            color: var(--secondary-color);
+            width: 16px;
+            flex-shrink: 0;
+        }
+
+        /* FAQ Section - Fixed Mobile Layout */
+        .faq-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+            width: 100%;
+        }
+
+        .faq-section:before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 168, 150, 0.08) 0%, transparent 70%);
+            top: -100px;
+            right: -50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            width: 100%;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+            padding: 0 15px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -12px;
+            border-radius: 5px;
+        }
+
+        .section-title p {
+            color: var(--gray-color);
+            font-size: 1rem;
+            max-width: 750px;
+            margin: 25px auto 0;
+            line-height: 1.6;
+            padding: 0 15px;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .faq-question:hover {
+            color: var(--secondary-color);
+        }
+
+        .faq-question i {
+            color: var(--secondary-color);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            color: var(--gray-color);
+            line-height: 1.6;
+            width: 100%;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+
+        /* Footer - Fixed Mobile Layout */
+        footer {
+            background: linear-gradient(135deg, #0a1f33 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 60px 0 25px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        footer:before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+            top: -100px;
+            right: -50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .footer-column {
+            width: 100%;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            left: 0;
+            bottom: 0;
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+            width: 100%;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+            width: 100%;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+
+        .footer-links i {
+            width: 16px;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            line-height: 1.5;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-color), #ff8c5a);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            cursor: pointer;
+            z-index: 999;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            border: none;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive Fixes - Enhanced */
+        @media (max-width: 1200px) {
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .contact-container {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .page-header {
+                padding: 130px 15px 70px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            /* Fixed Mobile Navigation */
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                max-width: 320px;
+                height: 100vh;
+                background-color: white;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 90px 25px 30px;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+                transition: right 0.5s ease;
+                z-index: 1000;
+                overflow-y: auto;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 0 0 20px 0;
+                width: 100%;
+            }
+            
+            .nav-links a {
+                font-size: 1.1rem;
+                padding: 10px 0;
+                display: block;
+                width: 100%;
+            }
+            
+            .contact-btn {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+                text-align: center;
+                padding: 12px 20px;
+            }
+            
+            /* Fixed Contact Layout */
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .map-container {
+                height: 350px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .contact-info,
+            .contact-form-container {
+                padding: 35px 20px;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title p {
+                font-size: 1.05rem;
+            }
+            
+            /* Fixed Map Overlay for Mobile */
+            .map-overlay {
+                position: relative;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                max-width: 100%;
+                border-radius: 0 0 15px 15px;
+                padding: 20px;
+                margin-top: 0;
+                box-shadow: none;
+                background: white;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .page-header {
+                padding: 120px 15px 60px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+                line-height: 1.3;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+                padding: 0 5px;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .contact-section {
+                padding: 70px 0;
+            }
+            
+            .contact-info, 
+            .contact-form-container {
+                padding: 30px 20px;
+            }
+            
+            .contact-info h2, 
+            .contact-form-container h2 {
+                font-size: 1.6rem;
+                margin-bottom: 20px;
+                padding-bottom: 12px;
+            }
+            
+            .section-title {
+                margin-bottom: 50px;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title p {
+                font-size: 0.95rem;
+                padding: 0 10px;
+            }
+            
+            .map-section {
+                padding: 0 0 70px;
+            }
+            
+            .map-container {
+                height: 300px;
+                border-radius: 12px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+            
+            .footer-column {
+                padding: 0 5px;
+            }
+            
+            .back-to-top {
+                bottom: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+            
+            /* Fixed FAQ for Mobile */
+            .faq-question {
+                padding: 18px 15px;
+                font-size: 1rem;
+            }
+            
+            .faq-answer {
+                padding: 0 15px;
+                font-size: 0.95rem;
+            }
+            
+            .faq-item.active .faq-answer {
+                padding: 0 15px 18px;
+            }
+            
+            .navbar {
+                padding: 12px 0;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            .logo i {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 110px 10px 50px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.9rem;
+                margin-bottom: 12px;
+                padding: 0 5px;
+            }
+            
+            .page-header p {
+                font-size: 0.95rem;
+                margin-bottom: 20px;
+                line-height: 1.6;
+                padding: 0;
+            }
+            
+            .contact-info, 
+            .contact-form-container {
+                padding: 25px 18px;
+                border-radius: 12px;
+            }
+            
+            .contact-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+                margin-right: 12px;
+            }
+            
+            .contact-text h4 {
+                font-size: 1rem;
+            }
+            
+            .contact-text p {
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                margin-bottom: 40px;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .section-title p {
+                font-size: 0.9rem;
+                padding: 0 5px;
+            }
+            
+            .faq-question {
+                padding: 16px;
+                font-size: 0.95rem;
+            }
+            
+            .faq-answer {
+                padding: 0 16px;
+                font-size: 0.9rem;
+            }
+            
+            .faq-item.active .faq-answer {
+                padding: 0 16px 16px;
+            }
+            
+            .container {
+                padding: 0 12px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            /* Fixed Form Elements */
+            .form-control {
+                padding: 12px 14px;
+                font-size: 0.95rem;
+            }
+            
+            .submit-btn {
+                padding: 14px 20px;
+                font-size: 0.95rem;
+            }
+            
+            /* Fixed Footer Links */
+            .footer-links a {
+                font-size: 0.9rem;
+            }
+            
+            .footer-column h3 {
+                font-size: 1.2rem;
+            }
+            
+            .copyright {
+                font-size: 0.85rem;
+                padding: 20px 5px 0;
+            }
+            
+            /* Fixed Social Icons */
+            .social-contact,
+            .social-links {
+                gap: 10px;
+            }
+            
+            .social-contact a,
+            .social-links a {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+            
+            .nav-links {
+                padding: 85px 20px 25px;
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .page-header h1 {
+                font-size: 1.7rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .logo i {
+                font-size: 1.3rem;
+            }
+            
+            .contact-info h2,
+            .contact-form-container h2 {
+                font-size: 1.4rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+            
+            .form-row {
+                gap: 12px;
+            }
+            
+            .contact-form {
+                gap: 15px;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .contact-icon {
+                margin-bottom: 10px;
+                margin-right: 0;
+            }
+            
+            .mobile-menu-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.3rem;
+            }
+            
+            .page-header {
+                padding: 100px 8px 40px;
+            }
+            
+            .contact-section {
+                padding: 60px 0;
+            }
+            
+            .faq-section {
+                padding: 60px 0;
+            }
+            
+            .map-section {
+                padding: 0 0 60px;
+            }
+            
+            footer {
+                padding: 50px 0 20px;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .contact-btn:hover,
+            .submit-btn:hover,
+            .social-contact a:hover,
+            .social-links a:hover,
+            .back-to-top:hover,
+            .faq-item:hover {
+                transform: none;
+            }
+            
+            .contact-btn:active,
+            .submit-btn:active,
+            .social-contact a:active,
+            .social-links a:active,
+            .back-to-top:active {
+                transform: scale(0.98);
+            }
+            
+            .form-control {
+                font-size: 16px; /* Prevents iOS zoom on focus */
+            }
+            
+            .nav-links a {
+                padding: 12px 0;
+            }
+        }
+
+        /* Fix for iOS Safari viewport height */
+        @supports (-webkit-touch-callout: none) {
+            .page-header {
+                height: -webkit-fill-available;
+                min-height: calc(100vh - 80px);
+            }
+        }
+
+        /* Prevent layout shift on mobile */
+        html {
+            scroll-padding-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-home"></i> Groww Estate
+                </a>
+                
+                <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="listing.html">Feature Listings</a></li>
+                    <li><a href="contact.html" class="active">Contact Us</a></li>
+                    <li><a href="contact.html" class="contact-btn">Get Started</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content fade-in">
+                <h1>Get In Touch With Us</h1>
+                <p>We're here to assist you with all your real estate needs. Whether you're looking to buy, sell, or invest, our team of experts is ready to help you achieve your goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Contact Information -->
+                <div class="contact-info fade-in">
+                    <h2>Contact Information</h2>
+                    <p>Feel free to reach out to us through any of the following channels. Our team typically responds within 24 hours.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Our Office</h4>
+                                <p>123 Luxury Avenue<br>Prime District, NY 10001<br>United States</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Phone Number</h4>
+                                <p>+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email Address</h4>
+                                <p>info@growwestate.com<br>support@growwestate.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Business Hours</h4>
+                                <p>Monday - Friday: 9am - 7pm<br>Saturday: 10am - 5pm<br>Sunday: Appointment Only</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-contact">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form-container fade-in">
+                    <h2>Send Us a Message</h2>
+                    <p>Have questions about our properties or services? Fill out the form below and we'll get back to you as soon as possible.</p>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" class="form-control" placeholder="Enter your first name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" class="form-control" placeholder="Enter your last name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" class="form-control" required>
+                                <option value="" disabled selected>Select a subject</option>
+                                <option value="property-inquiry">Property Inquiry</option>
+                                <option value="property-valuation">Property Valuation</option>
+                                <option value="investment-consultation">Investment Consultation</option>
+                                <option value="property-management">Property Management</option>
+                                <option value="general-question">General Question</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" class="form-control" placeholder="Please provide details about your inquiry..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="map-container fade-in">
+                <!-- Embedded Map -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.177858804427!2d-73.98784468459418!3d40.70556507933215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a315cdf4c9b%3A0x8b934de5cae6f7a!2s123%20Luxury%20Ave%2C%20New%20York%2C%20NY%2010001!5e0!3m2!1sen!2sus!4v1623456789012!5m2!1sen!2sus" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    title="Groww Estate Office Location"
+                    aria-label="Map showing Groww Estate office location at 123 Luxury Avenue, Prime District, NY 10001">
+                </iframe>
+                
+                <div class="map-overlay">
+                    <h3>Visit Our Office</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, Prime District, NY 10001</p>
+                    <p><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-clock"></i> Mon-Fri: 9am-7pm, Sat: 10am-5pm</p>
+                    <p><i class="fas fa-parking"></i> Parking available in the building</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find quick answers to common questions about our services and processes</p>
+            </div>
+            
+            <div class="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>How do I schedule a property viewing?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can schedule a property viewing by contacting us directly via phone, email, or by filling out the contact form on this page. We'll coordinate with you to find a convenient time and provide you with all the necessary details for the viewing.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>What areas do you specialize in?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Groww Estate specializes in luxury residential properties, commercial real estate, and premium investment opportunities in major metropolitan areas including New York, Los Angeles, Miami, Chicago, and San Francisco. We also handle international properties for qualified clients.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>How long does the buying process typically take?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The buying process typically takes 30-60 days from offer acceptance to closing, depending on factors such as financing, inspections, and negotiations. Our team works efficiently to streamline the process and ensure a smooth transaction for our clients.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>Do you offer property management services?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer comprehensive property management services for residential and commercial properties. Our services include tenant screening, rent collection, maintenance coordination, financial reporting, and regular property inspections to ensure your investment is well-maintained.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 5 -->
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>What are your commission rates?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our commission rates are competitive and vary based on the type of property, transaction value, and services required. We offer customized fee structures for different client needs. Please contact us directly for a detailed discussion about our fee arrangements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column fade-in">
+                    <h3>Groww Estate</h3>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 20px; line-height: 1.6;">Premium real estate solutions with a commitment to excellence, integrity, and personalized service for discerning clients worldwide.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column fade-in">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="listing.html"><i class="fas fa-chevron-right"></i> Feature Listings</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Get Started</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column fade-in">
+                    <h3>Property Types</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Luxury Homes</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Apartments</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Commercial</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Vacation Properties</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Investment Properties</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column fade-in">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, Prime District</a></li>
+                        <li><a href="tel:+15551234567"><i class="fas fa-phone"></i> +1 (555) 123-4567</a></li>
+                        <li><a href="mailto:info@growwestate.com"><i class="fas fa-envelope"></i> info@growwestate.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9am-7pm</a></li>
+                        <li><a href="#"><i class="fas fa-globe"></i> www.growwestate.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright fade-in">
+                <p>&copy; 2023 Groww Estate. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #ff6b35;"></i> for luxury real estate</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const body = document.body;
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                body.style.overflow = '';
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target) && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                body.style.overflow = '';
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const backToTop = document.querySelector('.back-to-top');
+            
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+                backToTop.classList.add('active');
+            } else {
+                header.classList.remove('scrolled');
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, this would send data to a server
+            // For now, we'll show a success message
+            alert(`Thank you ${firstName} ${lastName}!\n\nYour message has been received. We'll contact you at ${email}${phone ? ' or ' + phone : ''} within 24 hours regarding your ${subject} inquiry.\n\nMessage: ${message.substring(0, 100)}${message.length > 100 ? '...' : ''}`);
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // FAQ accordion functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                
+                // Close other FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current FAQ item
+                faqItem.classList.toggle('active');
+            });
+        });
+        
+        // Back to top functionality
+        document.querySelector('.back-to-top').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+        
+        // Form validation
+        const contactForm = document.getElementById('contactForm');
+        const formControls = contactForm.querySelectorAll('.form-control');
+        
+        formControls.forEach(control => {
+            // Add validation styles on blur
+            control.addEventListener('blur', function() {
+                if (this.value.trim() === '' && this.hasAttribute('required')) {
+                    this.style.borderColor = '#ff6b6b';
+                } else {
+                    this.style.borderColor = '#e0e0e0';
+                }
+            });
+            
+            // Remove validation styles on focus
+            control.addEventListener('focus', function() {
+                this.style.borderColor = 'var(--secondary-color)';
+            });
+        });
+        
+        // Fix for iOS Safari viewport height issue
+        function setViewportHeight() {
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        
+        setViewportHeight();
+        window.addEventListener('resize', setViewportHeight);
+        
+        // Prevent layout shift on mobile
+        function preventLayoutShift() {
+            const headerHeight = document.querySelector('header').offsetHeight;
+            document.documentElement.style.setProperty('--header-height', `${headerHeight}px`);
+        }
+        
+        window.addEventListener('load', preventLayoutShift);
+        window.addEventListener('resize', preventLayoutShift);
+        
+        // Handle mobile keyboard appearance
+        let viewportHeight = window.innerHeight;
+        window.addEventListener('resize', () => {
+            if (window.innerHeight < viewportHeight) {
+                document.body.classList.add('keyboard-open');
+            } else {
+                document.body.classList.remove('keyboard-open');
+            }
+        });
+    </script>
+</body>
+</html>
